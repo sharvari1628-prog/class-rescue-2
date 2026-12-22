@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #16233f;
+  --color-board: #eef1f6;
+  --color-signal: #3346d3;
+}
+@layer base {
+  body { background: var(--color-board); }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-signal); outline-offset: 2px; }
+}
+.panel { border-radius: 16px; background: #fff; border: 1px solid #dde2ec; }
+.btn { border-radius: 10px; border: 1px solid #cdd4e1; background: #fff; padding: 8px 14px; font-size: 14px; font-weight: 600; }
+.btn:hover:not(:disabled) { background: #f4f6fa; }
+.btn:disabled { opacity: .4; }
+.changed { animation: flash .9s ease-out 1; }
+@keyframes flash { from { box-shadow: 0 0 0 8px rgb(16 185 129 / .35); } }
+@media (prefers-reduced-motion: reduce) { .changed { animation: none; } }
